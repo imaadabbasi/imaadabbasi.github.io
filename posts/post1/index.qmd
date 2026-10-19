@@ -7,13 +7,13 @@ categories: false
 
 # Introduction
 
-Today is my first day as an assistant teacher for *FoodPrints*, an organization that helps combat food inequities by teaching kids in elementary schools how to sustain themselves. As I sit on the blue line Metro to Eastern Market in Ward 6, I'm reminded of a few sources I viewed recently displaying food access disparities between the east and west sides of the Anacostia river. 
+Today is my first day as an assistant teacher for *FoodPrints*, an organization that helps combat food inequities by teaching kids in elementary schools how to sustain themselves. As I sit on the blue line Metro to Eastern Market in Ward 6, I'm reminded of a few sources I viewed recently displaying food access disparities between the east and west sides of the Anacostia river.
 
 ## Grocery Stores
 
 ![Figure 1. Map of Grocery Stores in DC (2023)](images/Grocery_Store_Map.png)
 
-Yesterday, I examined this map for the university class which put me through FoodPrints &mdash; Hands-On Food Education in the **Global Food Institute Department** &mdash; and it was evident that grocery stores fell short on the east side. Moreover, I found an all-or-nothing phenomenon; many areas of the East side contained no grocery stores, while other areas boasted several grocery stores stacked on top of each other. This is a common trend on this map, where services are not well distributed among the District, but rather huddled together where the stores can maximize profit. The focus is not on giving residents access to resources.
+Yesterday, I examined this map for the university class which put me through FoodPrints — Hands-On Food Education in the **Global Food Institute Department** — and it was evident that grocery stores fell short on the east side. Moreover, I found an all-or-nothing phenomenon; many areas of the East side contained no grocery stores, while other areas boasted several grocery stores stacked on top of each other. This is a common trend on this map, where services are not well distributed among the District, but rather huddled together where the stores can maximize profit. The focus is not on giving residents access to resources.
 
 ![Figure 2. DC Transit on Google Maps](images/DC_Transit_Map.png)
 
@@ -35,7 +35,7 @@ df <- data.frame(
   Schools = c(1, 1, 0, 3, 3, 6, 3, 3)
   )
 ggplot(df, aes(x = Ward, y = Schools, fill = Region)) +
-  geom_col() +
+  geom_col(alpha = 0.45) +
   labs(
     x = "Ward",
     y = "Number of Schools",
@@ -52,7 +52,7 @@ The average amount of schools per ward east of the river was slightly greater th
 
 ## Farmers' Markets
 
-Farmers' markets are another community-oriented solution, and [this map](https://opendata.dc.gov/datasets/DCGIS::farmers-market-locations/explore?location=38.893812%2C-77.020955%2C12) again displays an even distribution across the District. However, there are a few downsides to farmers' markets: 
+Farmers' markets are another community-oriented solution, and [this map](https://opendata.dc.gov/datasets/DCGIS::farmers-market-locations/explore?location=38.893812%2C-77.020955%2C12) again displays an even distribution across the District. However, there are a few downsides to farmers' markets:
 
 - They tend to be less convenient, open less days of the week.
 - The prices are often more expensive due to their inability to monopolize on supply chains in the same way that grocery stores do.
@@ -63,8 +63,8 @@ Still, they are fresh, sustainable ways to be fed by members of the community. W
 
 The food inequities on the east side of the river cause significant harm to those who live there. It is a never-ending cycle, where poverty creates unequal access to resources, and that unequal access contributes to higher rates of poverty. However, community-oriented solutions do three important things to close this gap:
 
-1. They prioritize providing residents with access to resources over the making of profit, 
-2. They take direct feedback from the community, 
-3. They are evenly distributed, based on communities desire for fresh food rather than where the best consumers are.
+1.  They prioritize providing residents with access to resources over the making of profit,
+2.  They take direct feedback from the community,
+3.  They are evenly distributed, based on communities desire for fresh food rather than where the best consumers are.
 
 Therefore, while farmers' markets and FoodPrints cannot completely replace the void left by grocery stores, expanding these community services is essential to decreasing the food equity gap between those on the west and east side of the Anacostia river.

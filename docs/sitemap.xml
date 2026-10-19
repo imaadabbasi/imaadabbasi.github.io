@@ -6,10 +6,18 @@
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/post1/index.html</loc>
-    <lastmod>2026-10-01T12:37:03.048Z</lastmod>
+    <lastmod>2026-10-16T01:49:24.106Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/about.html</loc>
-    <lastmod>2026-10-01T03:57:49.014Z</lastmod>
+    <lastmod>2026-10-14T04:55:13.195Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/post2/index.html</loc>
+    <lastmod>2026-10-19T06:48:26.520Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/post2/oldindex.html</loc>
+    <lastmod>2026-10-18T07:45:12.942Z</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,17 @@
+{
+  "hash": "41a89ca10f464a387e8c731eb88c7c92",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Dataset 2\"\nauthor: \"Imaad Abbasi\"\ndate: \"2026-10-14\"\nexecute: \n  echo: false\n  message: false\n  warning: false\n---\n\n# Introduction\n\nThis data was collected by Jorge Luis Garcia, because he wanted to look at the labor and household consequences of an employment guarantee created in India.\\\n\nChicago Citation to the Original Article:\n\nGarcía, Jorge Luis. “Guaranteed Employment in Rural India: Intrahousehold Labor and Resource Allocation Consequences.” American Economic Journal: Economic Policy, May 2026. https://www.aeaweb.org/articles?id=10.1257%2Fpol.20220332.\n\nThis is the link to the data itself: <https://www.openicpsr.org/openicpsr/project/218921/version/V1/view>\n\nThis data covers all states in India, using information from 2000-2012.\n\nThere are many variables, but the ones that will be focused on is rural vs urban and states in India.\n\nThere are 226,000 observations in the employment table, as each is an individual person that was surveyed. Because of the size of the sample, it is clear that it is big enough to stand in for the population. Still, this population is quite large, with India holding 1.48 billion people.\n\nI am still curious about a column in this dataset regarding whether one is in or not in a union, and I might do something with this in the future.\n\n# Data Analysis\n\n## Why this Data Matters\n\nThis data matters because India is historically underrepresented in research. Additionally, rural people are underrepresented, so distinguishing between who is rural and urban in relation to employment allows for us to understand their struggles better and work to fix them.\n\n## Plot\n\nThis plot shows the percent of those employed in both rural and urban environments, which helps to illustrate both the areas in India where those in rural environments are not doing well, and also the distribution of rural and urban environments in India.\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](oldindex_files/figure-html/unnamed-chunk-1-1.png){width=672}\n:::\n:::\n\n",
+    "supporting": [
+      "oldindex_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
