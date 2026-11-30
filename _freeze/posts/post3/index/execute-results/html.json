@@ -1,0 +1,15 @@
+{
+  "hash": "00208d80da59ebf649c5ce812c1b1003",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"\"\nauthor: \"Imaad Abbasi\"\ndate: \"2026-11-30\"\nexecute: \n  echo: false\n  message: false\n  warning: false\n---\n\n# Introduction\n\nThis data\n\n## Exploratory Comparison\n\n# Bootstrap Confidence Intervals\n\n## Hypotheses\n\n# Null Distribution and P-value\n\n## Visualizing the P-value\n\n\n::: {.cell}\n\n:::\n\n\n# Decision\n\n## Practical Significance\n\n# Conclusion\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
