@@ -35,7 +35,7 @@ df <- data.frame(
   Schools = c(1, 1, 0, 3, 3, 6, 3, 3)
   )
 ggplot(df, aes(x = Ward, y = Schools, fill = Region)) +
-  geom_col(alpha = 0.45) +
+  geom_col(alpha = 0.6) +
   labs(
     x = "Ward",
     y = "Number of Schools",

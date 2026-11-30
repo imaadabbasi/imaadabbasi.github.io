@@ -10,64 +10,90 @@ execute:
 
 # Introduction
 
-Do Geography and State Determine Employment? Worldwide, rural areas tend to be neglected, and spread-out populations incentivize less storefronts. Additionally, there is often large inequality between states, due to factors such as distance to the capital and land fertility. Impoverished states experience cycles of disinvestment and significant reinvestment, creating instability and gentrification.
+Do Geography and State Determine Employment? Worldwide, rural areas tend to be neglected, and spread-out populations incentivize less businesses. Additionally, there is often large inequality between states, due to factors such as distance to the capital and land fertility. Impoverished states experience cycles of disinvestment and significant reinvestment, creating instability and gentrification.
 
 It seems that these factors would affect employment, with rural areas and poorer states offering less opportunity. Additionally, "Geography" and "State" are not independent variables; states with more rural environments might experience higher poverty. On the other hand, maybe rural environments allow for small-scale farms that allow residents to provide themselves with work. More likely, farm conglomerates might hire them due to labor needs.
 
-This article examines employment across all states in India, depicting the spread of those in rural or urban environments. The data analyzed was collected by Jorge Luis Garcia, an associate Economics professor at Texas A&M University, because he wanted to look at the labor and household consequences of an employment guarantee created in India; and the Ministry of Statistics and Programme Implementation of India (MoSPI).\
+India is historically underrepresented in research. Additionally, rural people are underrepresented, so distinguishing between who is rural and urban in relation to employment allows for us to understand their struggles better and work to fix them. It is also helpful in comparing whether more of those unemployed are in rural areas, and how unemployment rates differ by state.
 
-Chicago Citation to the Original Article:
+The data analyzed in this paper was collected by the Periodic Labour Force Survey (PLFS) from January to December 2025, published by the Ministry of Statistics and Programme Implementation of India (MoSPI). It is about employment status in India, the sectors and occupations that workers are in, the amount that they earn, the time they spend working each week, etc. They collect this data yearly to determine employment and cover rural areas, and also to address the informal sector. For this paper, we will examine employment status across all states in India, depicting the spread of those in rural or urban environments. 
 
-García, Jorge Luis. “Guaranteed Employment in Rural India: Intrahousehold Labor and Resource Allocation Consequences.” *American Economic Journal: Economic Policy* 18, no. 2 (2026): 34-77. <https://www.aeaweb.org/articles?id=10.1257%2Fpol.20220332>.
+The two files examined from this data were "cperv12025.csv," where each row represented an individual person surveyed, and "Indian_States_and_UTs_CodeName.xlsx," where each row represented a different state in India. These were the units of observation.
 
-[This](https://www.openicpsr.org/openicpsr/project/218921/version/V1/view) is the link to the data itself.\
-\
-And the MoSPI:
+[This](https://microdata.gov.in/NADA/index.php/catalog/284/get-microdata) is the link to the data itself.
 
-“Employment and Unemployment.” An Online Microdata Library (Central Data Catalog). Accessed October 19, 2026. \<https://microdata.gov.in/NADA/index.php/catalog/EUE\>.
-
-This data covers all states in India, using information from 2000-2012.
-
-There are many variables, but the ones that will be focused on are rural versus urban, employment and unemployment count, and the states in India. The states used were found on the MoSPI, and the state IDs were used to match state names with the employment and unemployment data. To determine rural or urban status, I looked at the MoSPI for a description of the column on the employment and unemployment data called "Sector," which I found labeled 1 as "Rural" and 2 as "Urban." Employment and unemployment counts were determined by counting the rows in each dataset and grouping by state, then combining the two and turning it into a Boolean column stating whether a person was "Employed" or "Unemployed."
-
-There are 226,000 observations in the employment table, as each is an individual person that was surveyed. Because of the size of the sample, it is clear that it is big enough to stand in for the population. Still, this population is quite large, with India holding 1.48 billion people.
-
-I am still curious about a column in this dataset regarding whether one is in or not in a union, and I might do something with this in the future.
-
-# Data Analysis
-
-## Why this Data Matters
-
-This data matters because India is historically underrepresented in research. Additionally, rural people are underrepresented, so distinguishing between who is rural and urban in relation to employment allows for us to understand their struggles better and work to fix them. It is also helpful in comparing whether more of those unemployed are in rural areas, and how unemployment rates differ by state.
-
-## Describing the Data
-
-This bar chart shows the percent of those employed and unemployed in both rural and urban environments, which helps to illustrate both the areas in India where those in rural environments are not doing well, and the distribution of rural and urban environments in India. It also compares overall employment across states.
+There are 1,148,634 observations (or rows) in "cperv12025.csv," as each is an individual person that was surveyed, and 153 variables. Below are the first five variables.
 
 ```{r}
 library(tidyverse)
-library(haven)
+library(readxl)
 library(ggplot2)
+library(scales)
 
-Rough_Employed <- read_dta("Block-7-Employed-Persons-Rcds.dta") |> select(State, Sector) |> mutate(
-  State = as.integer(State),
-  Sector = ifelse(Sector == 1, "Rural", "Urban")
-) |> rename(Environment = Sector, state_id = State)
+readr::read_csv("Data/cperv12025.csv.zip") |> select(1:5) |> glimpse()
+```
 
-Rough_Unemployed <- read_dta("Block-6-Unemployed-Persons-Rcds.dta") |> select(State, Sector) |> mutate(
-  State = as.integer(State),
-  Sector = ifelse(Sector == 1, "Rural", "Urban")
-) |> rename(Environment = Sector, state_id = State)
-  
-States <- read.csv("original_state_names.csv")
+Because of the size of the sample, it is clear that it is big enough to stand in for the population. Still, this population is quite large, with India holding 1.48 billion people. Additionally, it is only representative of the labor force and not the population of India, as that is what it measures.
 
-Employed <- left_join(Rough_Employed, States, by = "state_id") |> select(-c(state_id)) |> group_by(state_name, Environment) |> summarize(employment_count = n())
+There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, "State Code" and "State/UT Name."
 
-Unemployed <- left_join(Rough_Unemployed, States, by = "state_id") |> select(-c(state_id)) |> group_by(state_name, Environment) |> summarize(unemployment_count = n())
+```{r}
+glimpse(read_excel("Data/Indian_States_and_UTs_CodeName.xlsx"))
+```
+
+This data covers all states and union territories in India, using information from 2025.
+
+# Variables
+
+Out of the 153 variables in "cperv12025.csv," four were selected: st, sec, mult, and acws. "State Code" and "State/UT Name" in the states file could be used to merge state names with the individual person data. The states used were found on the MoSPI, and the state IDs were used to match state names with the employment and unemployment data. To determine rural or urban status, I looked at the MoSPI website for a description of the column on the employment and unemployment data called "Sector," which I found labeled 1 as "Rural" and 2 as "Urban." The column "st" represented state IDs, mult was the weight of the sample, and acws determined whether a person worked for at least one hour in the past 7 days or not, as well as specific circumstances ranging from numbers 11-99. This will be expanded on in Data Cleaning.
+
+# Data Cleaning
+
+I read "cperv12025.csv" and assigned it to "Individual_Data." I changed the name of "sec" (sector), which lists 1 as rural and 2 as urban, to "Environment," as this felt more intuitive. Employment and unemployment counts were first determined by filtering through "acws" (changed to "worked_this_week"), a metric measuring whether an individual worked in the past 7 days. "acws" qualifies as employed when it is a number from 11 to 72, and unemployed when it is 81 or 82, as described in Blocks 5.1 and 6 in the PLFS Schedule 10.4. This code was assigned to *Rough_Employed* and *Rough_Unemployed*. Then, these counts were altered through the "mult" column, which makes the data generalizable by weighting the data to represent the demographics of those in each state. I renamed this to "weight."
+
+To determine the proportions of those employed and unemployed, I made the variables *employment_count* and *unemployment_count*, which equals the sum of the "weight" column for *Rough_Employed* and *Rough_Unemployed*, respectively. After, I looked at "Indian_States_and_UTs_CodeName.xlsx," which I assigned to "States." I had to change the column "State Code" to state_id, and the column "State/UT Name" to state_name, as this allowed for merging with the Employed and Unemployed data (this had "st" as an equivalent column, which I also renamed to "state_id"), and removed spaces from the code.
+
+I joined *Rough_Employed* and *Rough_Unemployed* with the states file and combined the two through state_id, so that I could group by state names. Lastly, I turned employment_count and unemployment_count into a Boolean column stating whether a person had the status of "Employed" or "Unemployed" through pivot_longer.
+
+After that, I combined "work_status" with "Environment," making the strings through the paste0 function and then factoring it by "Employed (Rural)", "Employed (Urban)", "Unemployed (Urban)", and "Unemployed (Rural), as this would allow employed to be together and unemployed to be together in a bar chart using fill. Additionally, it would be easy to see the percent per state in the labor force that was in an Urban environment, while seeing those in the Rural environment could be determined by looking at the edges.
+
+Missing values were unlikely to be numbers, as most of my data was categorical. While "employment_count" and "unemployment_count," which is combined into count, is numerical, this counts total weights rather than counting numbers in individual rows. I did account for NAs, putting "na.rm = TRUE" in case when summing the weight for employment_count and unemployment_count.
+
+Finally, my bar graphs had a huge "NA" column, so I used the function anti_join to determine if the state file had any values which were not matching with the IDs in "Employed" and "Unemployed." This test returned several states, and I realized the problem was that the IDs in the individual data set were defined as integers, whereas the IDs in the states dataset were characters starting with "0." So, I coded "state_id = str_pad(as.character(st), width = 2, pad = "0")," to rename the category "st" to "state_id," then turn the numbers into characters and add a 0 to any single-digit number so it would match the other dataset.
+
+| Variable       |    Type     |                                    Description |
+|:------------------------|:-------------------:|--------------------------:|
+| work_status    | Categorical |                         Employed or Unemployed |
+| Environment    | Categorical |                                 Rural or Urban |
+| workstatus_env | Categorical | Combined work_status and Environment, factored |
+| count          |  Continuous  |               Number in Labor Force |
+
+At the end, "Data," which is what the data cleaned file was assigned to, was 142 rows, and 5 columns. 
+
+```{r}
+Individual_Data <- readr::read_csv("Data/cperv12025.csv.zip") |> mutate(
+  state_id = str_pad(as.character(st), width = 2, pad = "0"),
+  weight = mult/100,
+  Environment = ifelse(sec == 1, "Rural", "Urban")
+  ) |> select(state_id, Environment, weight, acws) |> rename (worked_this_week = acws)
+
+
+Rough_Employed <- Individual_Data |> filter((worked_this_week >= 11 & worked_this_week <= 72))
+
+Rough_Unemployed <- Individual_Data |> filter(worked_this_week == 81 | worked_this_week == 82)
+
+States <- read_excel("Data/Indian_States_and_UTs_CodeName.xlsx") |> rename(state_id = `State Code`, state_name = `State/UT Name`) |> mutate(
+  state_id = as.character(state_id)
+)
+
+Employed <- left_join(Rough_Employed, States, by = "state_id") |> select(-state_id) |> group_by(state_name, Environment) |> summarize(employment_count = sum(weight, na.rm = TRUE), .groups = "drop")
+
+Unemployed <- left_join(Rough_Unemployed, States, by = "state_id") |> select(-state_id) |> group_by(state_name, Environment) |> summarize(unemployment_count = sum(weight, na.rm = TRUE), .groups = "drop")
 
 Unemployed_Employed <- full_join(Employed, Unemployed, by = c("state_name", "Environment")) 
 
-Data <- Unemployed_Employed |> pivot_longer(
+Data <- Unemployed_Employed |>
+  pivot_longer(
   cols = c(employment_count, unemployment_count),
   names_to = "work_status",
   values_to = "count"
@@ -76,20 +102,224 @@ Data <- Unemployed_Employed |> pivot_longer(
   workstatus_env = paste0(work_status, " (", Environment, ")"), workstatus_env = factor(workstatus_env, levels = c(
     "Employed (Rural)",
     "Employed (Urban)",
-    "Unemployed (Rural)",
-    "Unemployed (Urban)"
+    "Unemployed (Urban)",
+    "Unemployed (Rural)"
   ))
 )
+glimpse(Data)
+```
 
-ggplot(Data, aes(x = state_name, y = count, fill = workstatus_env)) +
+While this seems far less generalizable, it is only because the "count" column now stated the amount that had the same environment and work_status in each state, meaning that each observation could be a number in the hundreds of thousands. Therefore, it is the same data, only grouped differently, and is just as generalizable.
+
+# Continuous Variables
+
+This bar chart shows the total labor force counts per state, which helps to illustrate that some states will have less reliable data than others, because there is not enough of a sample that would be able to be taken. 
+
+```{r}
+ggplot(Data, aes(x = reorder(state_name, count, sum, na.rm = TRUE), y = count)) +
+  geom_col(position = position_stack(), alpha = 0.72, fill = "#e377c2") +
+  coord_flip() +
+  scale_y_continuous(labels=scales::label_number(scale=1e-6, accuracy = 0.1)) + 
+  labs(
+    title = "Labor Force Data by Indian State (2025)",
+    x = "State",
+    y = "Labor Force Population (in millions)",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill="ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot")
+```
+
+This graph shows that the labor force data between states varies greatly. However, because it is weighted, it is an accurate representation of the states. Some states simply have smaller populations.
+
+Furthermore, the graph proves that summary statistics are necessary for this plot, as more outliers are likely to be seen at states with larger populations due to the amount of data that would have been gathered, and this is important to acknowledge. 
+
+The first summary statistic to conduct is the rule of 1.5 x IQR, which depicts outliers as those ouside of that area.
+
+```{r}
+count_summary <- Data |> 
+  summarise(
+    median = median(count, na.rm = TRUE),
+    iqr = IQR(count, na.rm = TRUE)
+  )
+count_summary
+
+fn <- fivenum(Data$count)
+q1 <- fn[2]
+q3 <- fn[4]
+iqr_val <- q3 - q1
+lower_bound <- q1 - 1.5 * iqr_val
+upper_bound <- q3 + 1.5 * iqr_val
+
+outliers <- Data |> filter(count < lower_bound | count > upper_bound)
+nrow(outliers)
+```
+
+We see that the distribution of count is heavily right-skewed, with a median of `r comma(median(Data$count, na.rm = TRUE))` and an IQR of `r comma(IQR(Data$count, na.rm = TRUE))`.  
+
+This next graph shows a histogram of this data, with the red line representing the median. This represents outliers as isolated bars rather than with a math equation. Because the data is right-skewed as shown in the IQR test, a median red line was used, as this helps to prevent outliers from distorting the data.
+
+```{r}
+
+Work_Grouped <- Data |> group_by(state_name, work_status) |> summarize(count = sum(count, na.rm = TRUE), .groups = "drop")
+                             
+
+med_count <- median(Work_Grouped$count, na.rm = TRUE)
+
+ggplot(Work_Grouped, aes(x = count)) +
+  geom_histogram(binwidth = 2e6, fill = "#3b528b", color = "white", alpha = 0.8) +
+  geom_vline(xintercept = med_count, color = "red", linetype = "dashed", linewidth = 1) +
+  scale_x_continuous(labels = scales::label_number(scale = 1e-6, accuracy = 1)) +
+  labs(
+    title = "Distribution of Labor Force Across States",
+    x = "Labor Force Count (in millions)",
+    y = "Frequency",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill = "ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot"
+  )
+```
+
+This is a unimodal, right-skewed distribution, showing clusters below 5 million people. A few largely-populated states hold an immense amount of weight on the average, skewing it to be higher. The most clear outlier is the state with a labor force count over 60 million, higher than the 2nd-largest by around 15 million. 
+
+# Categorical Variables
+
+```{r}
+ggplot(Data, aes(x = workstatus_env, fill = work_status)) +
+  geom_bar(alpha = 0.8) +
+  labs(
+    title = "Number of Work-Environment State Groups",
+    x = "Work Status & Environment",
+    y = "Number of State Groups",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill = "ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot"
+  )
+```
+
+It can be seen in this bar chart that they all have a very similar number of state groups. This is because nearly every state surveyed labor force individuals in both rural and urban groups. Still, both rural groups have one less in number than the urban groups. 
+
+# Comparing Variables
+
+```{r}
+
+ggplot(Data, aes(x = reorder(state_name, count, sum, na.rm = TRUE), y = count, fill = workstatus_env)) +
   geom_col(position = position_fill(reverse=TRUE), alpha = 0.72) +
   coord_flip() +
-  scale_y_continuous(labels=scales::percent) +
+  scale_y_continuous(labels=scales::label_percent()) +
+  scale_fill_manual(
+    values = c("Employed (Rural)" = "#F8766D", "Employed (Urban)" = "#7CAE00", "Unemployed (Rural)" = "#C77CFF", "Unemployed (Urban)" = "#00BFC4")) +
   labs(
-    title = "Employment by Indian State, Described w/ Geog. Environment",
+    title = "Employment by Indian State, Described w/ Geog. Environment (2025)",
     x = "State",
-    y = NULL,
-    fill = "Employment Status & Environment"
+    y = "Percentage of Labor Force",
+    fill = "Work & Environment",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill="ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot")
 ```
+
+Unemployment remains similar across states. There are outliers; Gujarat and Karnataka have very low unemployment rates, whereas Chandigarh, Goa, and the Andaman and Nicobar Islands have higher unemployment rates. Additionally, the labor force across most states is largely rural. Exceptions include Delhi, Goa, and Chandigarh, which is understandable as these areas in India are predominantly urban.
+
+```{r}
+ggplot(Unemployed, aes(x = reorder(state_name, unemployment_count, sum, na.rm = TRUE), y=unemployment_count, fill = Environment)) +
+  geom_col(position = position_fill(reverse=TRUE), alpha = 0.76) +
+  coord_flip() +
+  scale_y_continuous(labels=scales::label_percent()) +
+  scale_fill_manual(
+        values = c("Rural" = "#00BFC4", "Urban" = "#C77CFF")) +
+  labs(
+    title = "Environment by Indian State, Unemployed (2025)",
+    x = "State",
+    y = "Percentage of Labor Force",
+    fill = "Environment",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill="ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot"
+  )
+
+ggplot(Employed, aes(x = reorder(state_name, employment_count, sum, na.rm = TRUE), y=employment_count, fill = Environment)) +
+  geom_col(position = position_fill(reverse=TRUE), alpha = 0.75) +
+  coord_flip() +
+  scale_y_continuous(labels=scales::label_percent()) +
+  scale_fill_manual(
+    values = c("Rural" = "#F8766D", "Urban" = "#7CAE00")) +
+  labs(
+    title = "Environment by Indian State, Employed (2025)",
+    x = "State",
+    y = "Percentage of Labor Force",
+    fill = "Environment",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill="ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot")
+
+```
+
+Looking closely at the bars, Chandigarh has no people under "Employed (Rural)" or "Unemployed (Rural)." This makes it clear why "Urban" has one more group than "Rural" for both "Employed" and "Unemployed"; there was not one person surveyed in Chandigarh in a rural area. 
+
+Additionally, isolating employment status makes it easier to see the environmental status of those who are unemployed; when looking at this, it becomes clear that most states have a larger rural employed *and* unemployed labor force. In the majority of the states where there *is* a higher urban employment rate, there is also a higher urban unemployment rate. Therefore, maybe there isn't a relation between employment and environmental status, and the percentages only reflect the demographics of the state. 
+
+To confirm the extent to which the overall rural and urban labor force populations differ, I use a box plot, comparing the continuous variable "count" with the categorical variable "Environment." 
+
+```{r}
+Env_Grouped <- Data |> group_by(state_name, Environment) |> summarize(count = sum(count, na.rm = TRUE), .groups = "drop")
+
+ggplot(Env_Grouped, aes(x = Environment, y = count, fill = Environment)) +
+  geom_boxplot(alpha = 0.7, outlier.color = "red", outlier.shape = 16) +
+  scale_y_continuous(labels = scales::label_number(scale = 1e-6, accuracy = 1)) +
+  labs(
+    title = "Distribution of Labor Force Counts Across States in India, by Environment",
+    x = "Environment",
+    y = "Labor Force Count (in millions)",
+    caption = "Source: MoSPI, Periodic Labour Force Survey (PLFS) Microdata, Current Weekly Status, weighted"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.background = element_rect(fill = "ivory"),
+    plot.title.position = "plot",
+    plot.caption = element_text(hjust = 0),
+    plot.caption.position = "plot"
+  )
+```
+While India does have a majority rural population, the proportion of the rural to urban labor force remains far higher than I initially expected. I believe this is due to the extreme outlier at around 50 million and a higher amount of spread-out data above the median, as both boxes are right-skewed, with low medians for individuals compared to the height of the box. This makes sense, as many states, such as Uttar Pradesh, have extraordinarily large rural populations. 
+
+
+# Conclusion
+There was only a sliver of the labor force declared as unemployed. However, there are several caveats to consider. First, this is only generalizable to the labor force of India, especially because of the large difference in populations between states. Second, the source of this data is the government, which has a large incentive to manipulate the data through raising employment numbers. The way that they measure weekly status is whether you have worked for a single hour in the past seven days (the reason that this was chosen over usual status is because the latter only measures if the individual worked for more than 6 months the year prior, which is not a stable job). Additionally, this hour worked could come from helping out in a household enterprise without pay, whether that's a farm or a small business; a short-term gig, such as an uber shift or freelance task; subsistence self-employment; or a part-time job. Employment measures don't differ between job quality. 
+
+Another issue is the method of analysis: household sample surveys. This method results in a sampling bias, as those who are employed may be more motivated to complete these surveys, whereas an unemployed individual may be reluctant to complete forms that trigger stigma or feelings of failure. There are a variety of other reasons that these surveys may be skewed, such as social desirability bias or the availability of individuals selected to be surveyed. Lastly, employment measures ignore a large portion of the population by sectioning between those "in and out of the Labor Force." While this makes sense to an extent, it can work paradoxically, where the difficulty of the job market actually decreases the unemployment rate. This happens because of "discouraged workers," who give up on searching because they simply don't believe that enough jobs exist. 
+
+Because of the differences in the rural and urban populations of the survey, it was hard to tell whether there was a significant correlation between work and environmental status. For future research, I would want to determine whether there is significance between these two variables.
+
+References:
+
+An Online Microdata Library - Periodic Labour Force Survey (PLFS), Calendar Year 2025 (Jan-Dec25) § (2026). https://microdata.gov.in/NADA/index.php/catalog/284/get-microdata.
