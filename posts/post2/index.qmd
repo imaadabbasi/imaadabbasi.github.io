@@ -34,7 +34,7 @@ library(readxl)
 library(ggplot2)
 library(scales)
 
-readr::read_csv("Data/cperv12025.csv.zip") |> select(1:5) |> glimpse()
+readr::read_csv("../Data/cperv12025.csv.zip") |> select(1:5) |> glimpse()
 ```
 
 Because of the size of the sample, it is clear that it is big enough to stand in for the population. Still, this population is quite large, with India holding 1.48 billion people. Additionally, it is only representative of the labor force and not the population of India, as that is what it measures.
@@ -42,7 +42,7 @@ Because of the size of the sample, it is clear that it is big enough to stand in
 There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, "State Code" and "State/UT Name."
 
 ```{r}
-glimpse(read_excel("Data/Indian_States_and_UTs_CodeName.xlsx"))
+glimpse(read_excel("../Data/Indian_States_and_UTs_CodeName.xlsx"))
 ```
 
 This data covers all states and union territories in India, using information from 2025.
@@ -77,13 +77,13 @@ These are the variables that the final data contains. "Environment," and "work_s
 | Environment    | Categorical |                                 Rural or Urban |
 | workstatus_env | Categorical | Combined work_status and Environment, factored |
 | count          | Continuous  |               Number in Labor Force (Weighted) |
-| Percentage          | Continuous  |               Percent in Labor Force (Weighted) |
+| Percentage     | Continuous  |              Percent in Labor Force (Weighted) |
 
 At the end, "Data," which is what the cleaned data file was assigned to, was 142 rows, and 5 columns.
 
 ```{r}
 
-Individual_Data <- readr::read_csv("Data/cperv12025.csv.zip") |> mutate(
+Individual_Data <- readr::read_csv("../Data/cperv12025.csv.zip") |> mutate(
   state_id = str_pad(as.character(st), width = 2, pad = "0"),
   weight = mult/100,
   Environment = ifelse(sec == 1, "Rural", "Urban")
@@ -94,7 +94,7 @@ Rough_Employed <- Individual_Data |> filter((worked_this_week >= 11 & worked_thi
 
 Rough_Unemployed <- Individual_Data |> filter(worked_this_week == 81 | worked_this_week == 82)
 
-States <- read_excel("Data/Indian_States_and_UTs_CodeName.xlsx") |> rename(state_id = `State Code`, state_name = `State/UT Name`) |> mutate(
+States <- read_excel("../Data/Indian_States_and_UTs_CodeName.xlsx") |> rename(state_id = `State Code`, state_name = `State/UT Name`) |> mutate(
   state_id = as.character(state_id)
 )
 
