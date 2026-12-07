@@ -10,7 +10,7 @@
 <atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog built with Quarto</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 30 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 05:00:00 GMT</lastBuildDate>
 <item>
   <title>Part 2 - Hypothesis Test (Difference Between Groups): Do Geography and State Determine Employment?</title>
   <dc:creator>Imaad Abbasi</dc:creator>
@@ -111,7 +111,7 @@ Figure&nbsp;1: Unemployment Rate Compared between Rural and Urban Environments (
 <pre><code># A tibble: 2 × 4
   Environment medianUnemploymentRate lower95 upper95
   &lt;chr&gt;                        &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
-1 Rural                       0.0510  0.0420  0.0602
+1 Rural                       0.0510  0.0408  0.0632
 2 Urban                       0.0755  0.0641  0.0834</code></pre>
 </div>
 <div class="cell-output-display">
@@ -178,14 +178,14 @@ Figure&nbsp;3: Null Distribution of Differences in Unemployment Rates by Environ
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>The bootstrap confidence intervals agreed with my hypothesis test decision, and the latter clarified tht the result was not from standard error. In the context of my research question, this means that state rural unemployment rates are lower than state urban unemployment rates for a reason. In the future, I want to examine what this reason might be.</p>
+<p>The bootstrap confidence intervals agreed with my hypothesis test decision, and the latter clarified that the result was not from standard error. In the context of my research question, this means that state rural unemployment rates are lower than state urban unemployment rates for a reason. In the future, I want to examine what that reason may be.</p>
 
 
 </section>
 
  ]]></description>
   <guid>https://your-website-url.example.com/posts/post3/</guid>
-  <pubDate>Mon, 30 Nov 2026 05:00:00 GMT</pubDate>
+  <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Do Geography and State Determine Employment? India Case Study</title>

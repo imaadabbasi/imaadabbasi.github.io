@@ -1,1 +1,15 @@
-/* css styles */
+#title-block-header.quarto-title-block.default .quarto-title-meta {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta > div:first-child {
+  grid-column: 1 / -1;
+}
+
+/* 2. Make ONLY the Author's name larger and bolder */
+#title-block-header.quarto-title-block.default .quarto-title-meta > div:first-child .quarto-title-meta-contents,
+#title-block-header.quarto-title-block.default .quarto-title-meta > div:first-child .quarto-title-meta-contents p,
+#title-block-header.quarto-title-block.default .quarto-title-meta > div:first-child .quarto-title-meta-contents a {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+}

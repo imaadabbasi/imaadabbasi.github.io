@@ -2,6 +2,9 @@
 title: "Do Geography and State Determine Employment? India Case Study"
 author: "Imaad Abbasi"
 date: "2026-10-19"
+date-modified: last-modified
+language:
+  title-block-modified: "Last Updated"
 execute: 
   echo: false
   message: false
