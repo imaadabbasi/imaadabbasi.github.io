@@ -29,15 +29,17 @@ The two files examined from this data were "cperv12025.csv," where each row repr
 
 ## Observations
 
-There are 1,148,634 observations (or rows) in "cperv12025.csv," as each is an individual person that was surveyed, and 153 variables. Below are the first five variables.
+There are 1,148,634 observations (or rows) in "cperv12025.csv," as each is an individual person that was surveyed, and 153 variables. Below are the first five columns and variables.
 
 ```{r}
 library(tidyverse)
 library(readxl)
 library(ggplot2)
 library(scales)
+library(knitr)
+library(kableExtra)
 
-readr::read_csv("../Data/cperv12025.csv.zip") |> select(1:5) |> glimpse()
+readr::read_csv("../Data/cperv12025.csv.zip") |> head(n=c(5,5)) |> kable() |> kable_styling(full_width = FALSE, position = "center") |> row_spec(0, bold = TRUE, color = "white", background = "#8fbbe0") |> row_spec(c(1:5), color = "#1e293b", background = "ivory")
 ```
 
 Because of the size of the sample, it is clear that it is big enough to stand in for the population. Still, this population is quite large, with India holding 1.48 billion people. Additionally, it is only representative of the labor force and not the population of India, as that is what it measures.
@@ -45,7 +47,7 @@ Because of the size of the sample, it is clear that it is big enough to stand in
 There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, "State Code" and "State/UT Name."
 
 ```{r}
-glimpse(read_excel("../Data/Indian_States_and_UTs_CodeName.xlsx"))
+read_excel("../Data/Indian_States_and_UTs_CodeName.xlsx") |> head(5) |> kable() |> kable_styling(full_width = FALSE, position = "center") |> row_spec(0, bold = TRUE, color = "white", background = "#8fbbe0") |> row_spec(c(1:5), color = "#1e293b", background = "ivory") 
 ```
 
 This data covers all states and union territories in India, using information from 2025.
@@ -75,7 +77,7 @@ Finally, my bar graphs had a huge "NA" column, so I used the function anti_join 
 These are the variables that the final data contains. "Environment," and "work_status" are two different categorical variables, while workstatus_env is the combined version of them. The variable "count" is continuous.
 
 | Variable       |    Type     |                                    Description |
-|:------------------------|:-------------------:|--------------------------:|
+|:---------------|:-----------:|-----------------------------------------------:|
 | work_status    | Categorical |                         Employed or Unemployed |
 | Environment    | Categorical |                                 Rural or Urban |
 | workstatus_env | Categorical | Combined work_status and Environment, factored |
@@ -163,8 +165,14 @@ count_summary <- Data |>
     median = median(count, na.rm = TRUE),
     iqr = IQR(count, na.rm = TRUE)
   )
-count_summary
+count_summary |> as.data.frame()
+```
 
+The median is lower than I expected at only `r comma(median(Data$count, na.rm = TRUE))` for the count of those employed and unemployed in each state environmental group. The IQR is far higher than the median at `r comma(IQR(Data$count, na.rm = TRUE))`, meaning that the middle half of the values are spread out from the center. Q3 likely is the reason for this, as state environmental groups cannot have substantially lower employment or unemployment counts in comparison to the median without being negative. Additionally, unemployment counts will be significantly lower than employed counts, creating large amounts of skew.
+
+Below, the number of outliers are listed through the five-number summary, with the minimum, first quartile (Q1), median, third quartile (Q3), and maximum. This statistic works well with skewed variables, depicting outliers through points outside the equation, "1.5 x IQR."
+
+```{r}
 fn <- fivenum(Data$count)
 q1 <- fn[2]
 q3 <- fn[4]
@@ -176,7 +184,14 @@ outliers <- Data |> filter(count < lower_bound | count > upper_bound)
 nrow(outliers)
 ```
 
-We see that the distribution of count is heavily right-skewed, with a median of `r comma(median(Data$count, na.rm = TRUE))` and an IQR of `r comma(IQR(Data$count, na.rm = TRUE))`.
+There are 25 outliers, which is high considering that there are only 71 groups. Because there are many outliers, depicted below are the three largest ones and the two lowest ones (to determine which direction the skew is most likely coming from).
+
+```{r}
+outliers |> arrange(desc(abs(count-median(Data$count, na.rm = TRUE)))) |> head(3) |> kable() |> kable_styling(full_width = FALSE, position = "center") |> row_spec(0, bold = TRUE, color = "white", background = "#8fbbe0") |> row_spec(c(1:3), color = "#1e293b", background = "ivory")
+outliers |> arrange(abs(count-median(Data$count, na.rm = TRUE))) |> head(2) |> kable() |> kable_styling(full_width = FALSE, position = "center") |> row_spec(0, bold = TRUE, color = "white", background = "#8fbbe0") |> row_spec(c(1:2), color = "#1e293b", background = "ivory")
+```
+
+We see that the distribution of count appears to be heavily right-skewed, with the outliers ranging from 6.8 to 49.5 million in number, while the median was only 418,983. Uttar Pradesh is the largest in count, the most populated state in India, and all five outliers glimpsed are with rural environments, which makes sense as India is heavily rural. Lastly, the work status for these five groups glimpsed is also Employed, because unemployed counts are far lower than employed counts and would almost never reach 6.8 million.
 
 This next graph shows a histogram of this data, with the red line representing the median. This represents outliers as isolated bars rather than with a math equation. Because the data is right-skewed as shown in the IQR test, a median red line was used, as this helps to prevent outliers from distorting the data.
 
@@ -356,6 +371,8 @@ There was only a sliver of the labor force declared as unemployed. However, ther
 Another issue is the method of analysis: household sample surveys. This method results in a sampling bias, as those who are employed may be more motivated to complete these surveys, whereas an unemployed individual may be reluctant to complete forms that trigger stigma or feelings of failure. There are a variety of other reasons that these surveys may be skewed, such as social desirability bias or the availability of individuals selected to be surveyed. Lastly, employment measures ignore a large portion of the population by sectioning between those "in and out of the Labor Force." While this makes sense to an extent, it can work paradoxically, where the difficulty of the job market actually decreases the unemployment rate. This happens because of "discouraged workers," who give up on searching because they simply don't believe that enough jobs exist.
 
 Because of the differences in the rural and urban populations of the survey, it was hard to tell whether there was a significant correlation between work and environmental status. For future research, I would want to determine whether there is significance between these two variables.
+
+--
 
 References:
 

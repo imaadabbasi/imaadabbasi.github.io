@@ -13,3 +13,7 @@
   font-size: 1.25rem !important;
   font-weight: 600 !important;
 }
+
+.cell-output-display:has(table) {
+  margin-bottom: 1rem !important;
+}

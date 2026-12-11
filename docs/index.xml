@@ -33,25 +33,92 @@
 <h2 class="anchored" data-anchor-id="examining-the-data">Examining the Data</h2>
 <section id="observations" class="level3">
 <h3 class="anchored" data-anchor-id="observations">Observations</h3>
-<p>There are 1,148,634 observations (or rows) in “cperv12025.csv,” as each is an individual person that was surveyed, and 153 variables. Below are the first five variables.</p>
+<p>There are 1,148,634 observations (or rows) in “cperv12025.csv,” as each is an individual person that was surveyed, and 153 variables. Below are the first five rows and variables.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 1,148,634
-Columns: 5
-$ file_id &lt;chr&gt; "CFVP5", "CFVP5", "CFVP5", "CFVP5", "CFVP5", "CFVP5", "CFVP5",…
-$ sch     &lt;dbl&gt; 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 10…
-$ qtr     &lt;chr&gt; "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q…
-$ month   &lt;chr&gt; "01", "01", "01", "01", "01", "01", "01", "01", "01", "01", "0…
-$ visit   &lt;chr&gt; "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V…</code></pre>
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">file_id</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">sch</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">qtr</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">month</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">visit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p>There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, “State Code” and “State/UT Name.”</p>
+<p>There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, “State Code” and “State/UT Name.” Below are the first five rows.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 36
-Columns: 2
-$ `State Code`    &lt;chr&gt; "01", "02", "03", "04", "05", "06", "07", "08", "09", …
-$ `State/UT Name` &lt;chr&gt; "Jammu and Kashmir", "Himachal Pradesh", "Punjab", "Ch…</code></pre>
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">State Code</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">State/UT Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Jammu and Kashmir</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">02</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Himachal Pradesh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">03</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Punjab</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">04</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Chandigarh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">05</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Uttarakhand</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <p>This data covers all states and union territories in India, using information from 2025.</p>
@@ -59,39 +126,103 @@ $ `State/UT Name` &lt;chr&gt; "Jammu and Kashmir", "Himachal Pradesh", "Punjab",
 </section>
 <section id="exploratory-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-comparison">Exploratory Comparison</h2>
-<p>We do the same data cleaning here as we did in Part 1, with one exception: the final tibble called <em>Data</em> is instead called <em>Env_Rates</em>, removing functions like pivot_longer and adding just one more row to <em>Unemployed_Employed</em> (the joint data of employed count and unemployed count per state environment), unemployment_rate. This tibble is pictured below.</p>
+<p>We do the same data cleaning here as we did in Part 1, with one exception: the final data frame called <em>Data</em> is instead called <em>Env_Rates</em>, removing functions like pivot_longer and adding just one more row to <em>Unemployed_Employed</em> (the joint data of employed count and unemployed count per state environment), unemployment_rate. The first five rows are pictured below.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 71 × 5
-   state_name  Environment employment_count unemployment_count unemployment_rate
-   &lt;chr&gt;       &lt;chr&gt;                  &lt;dbl&gt;              &lt;dbl&gt;             &lt;dbl&gt;
- 1 Andaman an… Rural                112263.             10499.            0.0855
- 2 Andaman an… Urban                 82346.             12052.            0.128 
- 3 Andhra Pra… Rural              13021167.           1058116.            0.0752
- 4 Andhra Pra… Urban               5997556.            545764.            0.0834
- 5 Arunachal … Rural                546282.             39775.            0.0679
- 6 Arunachal … Urban                 94090.             17630.            0.158 
- 7 Assam       Rural              11733371.            601533.            0.0488
- 8 Assam       Urban               1499092.            118851.            0.0735
- 9 Bihar       Rural              29986995.           1315699.            0.0420
-10 Bihar       Urban               3329718.            392094.            0.105 
-# ℹ 61 more rows</code></pre>
-</div>
-</div>
-<p>To begin the data analysis, we first need to examine the variables visually. Below is a tibble with the median unemployment shown per environment across all Indian States (excluding Chandigarh for Rural, as there was no data), and a box plot comparing the distribution of unemployment rates across states in India, with one box for Rural and one for Urban.</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 3
-  Environment n_states median_unemployment_rate
-  &lt;chr&gt;          &lt;int&gt;                    &lt;dbl&gt;
-1 Rural             35                   0.0510
-2 Urban             36                   0.0755</code></pre>
-</div>
 <div class="cell-output-display">
-<div id="fig-box-plot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">state_name</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">Environment</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">employment_count</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">unemployment_count</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">unemployment_rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Andaman and Nicobar Islands</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">112262.60</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">10499.33</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">0.0855259</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Andaman and Nicobar Islands</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Urban</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">82345.57</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">12052.36</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">0.1276761</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Andhra Pradesh</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">13021166.57</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">1058115.86</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">0.0751541</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Andhra Pradesh</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Urban</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">5997555.81</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">545764.26</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">0.0834079</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Arunachal Pradesh</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">546281.61</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">39775.04</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">0.0678689</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>To begin the data analysis, we first need to examine the variables visually. Below is a table with the median unemployment shown per environment across all Indian States.</p>
+<div class="cell">
+<div id="fig-box-plot" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-box-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://your-website-url.example.com/posts/post3/index_files/figure-html/fig-box-plot-1.png" class="img-fluid figure-img" width="672">
+<table class="table" style="font-size: 15px; width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;font-weight: bold;color: white !important;background-color: rgba(143, 187, 224, 1) !important;">
+Environment
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(143, 187, 224, 1) !important;">
+# Of States
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(143, 187, 224, 1) !important;">
+Median Unemployment Rate
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;width: 160px; font-weight: bold;color: rgba(30, 41, 59, 1) !important;background-color: ivory !important;">
+Rural
+</td>
+<td style="text-align:right;width: 150px; color: rgba(30, 41, 59, 1) !important;background-color: ivory !important;">
+35
+</td>
+<td style="text-align:right;width: 300px; color: rgba(30, 41, 59, 1) !important;background-color: ivory !important;">
+0.0509993
+</td>
+</tr>
+<tr>
+<td style="text-align:left;width: 160px; font-weight: bold;color: rgba(30, 41, 59, 1) !important;background-color: ivory !important;">
+Urban
+</td>
+<td style="text-align:right;width: 150px; color: rgba(30, 41, 59, 1) !important;background-color: ivory !important;">
+36
+</td>
+<td style="text-align:right;width: 300px; color: rgba(30, 41, 59, 1) !important;background-color: ivory !important;">
+0.0754620
+</td>
+</tr>
+</tbody>
+</table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-box-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Unemployment Rate Compared between Rural and Urban Environments (2025)
@@ -99,20 +230,30 @@ Figure&nbsp;1: Unemployment Rate Compared between Rural and Urban Environments (
 </figure>
 </div>
 </div>
+<p>I excluded Chandigarh for Rural, as there was no data. To reflect this, I added a column with the number of states in each environment.</p>
+<p>A box plot comparing the distribution of unemployment rates across states in India, with one box for Rural and one for Urban, is pictured below.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://your-website-url.example.com/posts/post3/index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
-<p>The groups look different in both the tibble and Figure 1, with urban unemployment rate appearing to be higher. However, the whiskers (and even the boxes) between Rural and Urban do overlap significantly, indicating that there is a possibility of the differences being a result of error. The Urban box is also bigger and has two outliers compared to only one with Rural, showing larger variation under urban environments.</p>
+</div>
+</div>
+<p>The groups look different in both the table and Figure 1, with urban unemployment rate appearing to be higher. However, the whiskers (and even the boxes) between Rural and Urban do overlap significantly, indicating that there is a possibility of the differences being a result of error. The Urban box is also bigger and has two outliers compared to only one with Rural, showing larger variation under urban environments.</p>
 </section>
 </section>
 <section id="bootstrap-confidence-intervals" class="level1">
 <h1>Bootstrap Confidence Intervals</h1>
-<p>For this section, we construct 95% bootstrap confidence intervals for both environments to estimate the range of plausible values for each group’s median state unemployment rate. These bootstraps resample the data 1000 times each with replacement using Env_Rates.</p>
+<p>For this section, we construct 95% bootstrap confidence intervals for both environments to estimate the range of plausible values for each group’s median state unemployment rate. These bootstraps resample the data 1000 times each with replacement using Env_Rates. First, we make a rural bootstrap, filtering the environment to Rural and unemployment rate, then generate 1,000 reps, and finally create upper and lower bounds, filtering out the lowest 2.5% and top 2.5%. We do the same for Urban. After, we create a tibble with the median unemployment rate and these lower and upper bounds, and then plot the bootstrap data.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   Environment medianUnemploymentRate lower95 upper95
   &lt;chr&gt;                        &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
 1 Rural                       0.0510  0.0408  0.0632
-2 Urban                       0.0755  0.0641  0.0834</code></pre>
+2 Urban                       0.0755  0.0639  0.0862</code></pre>
 </div>
 <div class="cell-output-display">
 <div id="fig-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -143,10 +284,8 @@ Figure&nbsp;2: Unemployment Rate by Environment Across States in India (2025)
 <p>Next, we calculate the p-value, which is the proportion of the differences in medians (permuted differences) equal to or greater than what is observed in the null distribution. Because the alternative hypothesis predicts that the median urban unemployment rate is greater than the median rural unemployment rate, we will calculate the difference in medians as Urban minus Rural (assigned to alt_hypothesis) and evaluate the right-tail (positive values) of the null distribution. We assess the right-tail because this is where results supporting this prediction would land.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 1
-  p_value
-    &lt;dbl&gt;
-1  0.0002</code></pre>
+<pre><code>  p_value
+1   2e-04</code></pre>
 </div>
 </div>
 <p>The p value is 0.0002, signifying that the results are extremely unlikely to have been due to random chance. Because we did 5,000 permutations, this means that only one simulation produced a difference in mediansas large or larger than what was observed in the data.</p>
@@ -179,6 +318,9 @@ Figure&nbsp;3: Null Distribution of Differences in Unemployment Rates by Environ
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
 <p>The bootstrap confidence intervals agreed with my hypothesis test decision, and the latter clarified that the result was not from standard error. In the context of my research question, this means that state rural unemployment rates are lower than state urban unemployment rates for a reason. In the future, I want to examine what that reason may be.</p>
+<p>–</p>
+<p>References:</p>
+<p>An Online Microdata Library - Periodic Labour Force Survey (PLFS), Calendar Year 2025 (Jan-Dec25) § (2026). https://microdata.gov.in/NADA/index.php/catalog/284/get-microdata.</p>
 
 
 </section>
@@ -210,26 +352,93 @@ Figure&nbsp;3: Null Distribution of Differences in Unemployment Rates by Environ
 <h1>Examining the Data</h1>
 <section id="observations" class="level2">
 <h2 class="anchored" data-anchor-id="observations">Observations</h2>
-<p>There are 1,148,634 observations (or rows) in “cperv12025.csv,” as each is an individual person that was surveyed, and 153 variables. Below are the first five variables.</p>
+<p>There are 1,148,634 observations (or rows) in “cperv12025.csv,” as each is an individual person that was surveyed, and 153 variables. Below are the first five columns and variables.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 1,148,634
-Columns: 5
-$ file_id &lt;chr&gt; "CFVP5", "CFVP5", "CFVP5", "CFVP5", "CFVP5", "CFVP5", "CFVP5",…
-$ sch     &lt;dbl&gt; 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 10…
-$ qtr     &lt;chr&gt; "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q1", "Q…
-$ month   &lt;chr&gt; "01", "01", "01", "01", "01", "01", "01", "01", "01", "01", "0…
-$ visit   &lt;chr&gt; "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V…</code></pre>
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">file_id</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">sch</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">qtr</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">month</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">visit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">CFVP5</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">104</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Q1</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">V1</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <p>Because of the size of the sample, it is clear that it is big enough to stand in for the population. Still, this population is quite large, with India holding 1.48 billion people. Additionally, it is only representative of the labor force and not the population of India, as that is what it measures.</p>
 <p>There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, “State Code” and “State/UT Name.”</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 36
-Columns: 2
-$ `State Code`    &lt;chr&gt; "01", "02", "03", "04", "05", "06", "07", "08", "09", …
-$ `State/UT Name` &lt;chr&gt; "Jammu and Kashmir", "Himachal Pradesh", "Punjab", "Ch…</code></pre>
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">State Code</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">State/UT Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">01</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Jammu and Kashmir</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">02</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Himachal Pradesh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">03</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Punjab</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">04</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Chandigarh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">05</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Uttarakhand</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <p>This data covers all states and union territories in India, using information from 2025.</p>
@@ -255,9 +464,9 @@ $ `State/UT Name` &lt;chr&gt; "Jammu and Kashmir", "Himachal Pradesh", "Punjab",
 <p>These are the variables that the final data contains. “Environment,” and “work_status” are two different categorical variables, while workstatus_env is the combined version of them. The variable “count” is continuous.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 34%">
-<col style="width: 28%">
-<col style="width: 36%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 62%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -331,16 +540,86 @@ Figure&nbsp;1: Labor Force Data by Indian State (2025)
 <p>The first summary statistic to conduct is the rule of 1.5 x IQR, which depicts outliers as those outside of that area.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 2
-   median      iqr
-    &lt;dbl&gt;    &lt;dbl&gt;
-1 418983. 2428837.</code></pre>
+<pre><code>  median     iqr
+1 418983 2428837</code></pre>
 </div>
+</div>
+<p>The median is lower than I expected at only 418,983 for the count of those employed and unemployed in each state environmental group. The IQR is far higher than the median at 2,428,837, meaning that the middle half of the values are spread out from the center. Q3 likely is the reason for this, as state environmental groups cannot have substantially lower employment or unemployment counts in comparison to the median without being negative. Additionally, unemployment counts will be significantly lower than employed counts, creating large amounts of skew.</p>
+<p>Below, the number of outliers are listed through the five-number summary, with the minimum, first quartile (Q1), median, third quartile (Q3), and maximum. This statistic works well with skewed variables, depicting outliers through points outside the equation, “1.5 x IQR.”</p>
+<div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25</code></pre>
 </div>
 </div>
-<p>We see that the distribution of count is heavily right-skewed, with a median of 418,983 and an IQR of 2,428,837.</p>
+<p>There are 25 outliers, which is high considering that there are only 71 groups. Because there are many outliers, depicted below are the three largest ones and the two lowest ones (to determine which direction the skew is most likely coming from).</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">state_name</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">Environment</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">work_status</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">count</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">workstatus_env</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Uttar Pradesh</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">49450997</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed (Rural)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Bihar</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">29986995</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed (Rural)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">West Bengal</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">29779270</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed (Rural)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">state_name</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">Environment</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">work_status</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">count</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: white !important; background-color: rgba(143, 187, 224, 1) !important;">workstatus_env</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Punjab</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">6310439</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed (Rural)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Kerala</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Rural</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed</td>
+<td style="text-align: right; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">6863582</td>
+<td style="text-align: left; color: rgba(30, 41, 59, 1) !important; background-color: ivory !important;">Employed (Rural)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>We see that the distribution of count appears to be heavily right-skewed, with the outliers ranging from 6.8 to 49.5 million in number, while the median was only 418,983. Uttar Pradesh is the largest in count, the most populated state in India, and all five outliers glimpsed are with rural environments, which makes sense as India is heavily rural. Lastly, the work status for these five groups glimpsed is also Employed, because unemployed counts are far lower than employed counts and would almost never reach 6.8 million.</p>
 <p>This next graph shows a histogram of this data, with the red line representing the median. This represents outliers as isolated bars rather than with a math equation. Because the data is right-skewed as shown in the IQR test, a median red line was used, as this helps to prevent outliers from distorting the data.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -446,6 +725,7 @@ Figure&nbsp;7: Labor Force Distribution Across Indian States, by Environment (20
 <p>There was only a sliver of the labor force declared as unemployed. However, there are several caveats to consider. First, this is only generalizable to the labor force of India, especially because of the large difference in populations between states. Second, the source of this data is the government, which has a large incentive to manipulate the data through raising employment numbers. The way that they measure weekly status is whether you have worked for a single hour in the past seven days (the reason that this was chosen over usual status is because the latter only measures if the individual worked for more than 6 months the year prior, which is not a stable job). Additionally, this hour worked could come from helping out in a household enterprise without pay, whether that’s a farm or a small business; a short-term gig, such as an uber shift or freelance task; subsistence self-employment; or a part-time job. Employment measures don’t differ between job quality.</p>
 <p>Another issue is the method of analysis: household sample surveys. This method results in a sampling bias, as those who are employed may be more motivated to complete these surveys, whereas an unemployed individual may be reluctant to complete forms that trigger stigma or feelings of failure. There are a variety of other reasons that these surveys may be skewed, such as social desirability bias or the availability of individuals selected to be surveyed. Lastly, employment measures ignore a large portion of the population by sectioning between those “in and out of the Labor Force.” While this makes sense to an extent, it can work paradoxically, where the difficulty of the job market actually decreases the unemployment rate. This happens because of “discouraged workers,” who give up on searching because they simply don’t believe that enough jobs exist.</p>
 <p>Because of the differences in the rural and urban populations of the survey, it was hard to tell whether there was a significant correlation between work and environmental status. For future research, I would want to determine whether there is significance between these two variables.</p>
+<p>–</p>
 <p>References:</p>
 <p>An Online Microdata Library - Periodic Labour Force Survey (PLFS), Calendar Year 2025 (Jan-Dec25) § (2026). https://microdata.gov.in/NADA/index.php/catalog/284/get-microdata.</p>
 
