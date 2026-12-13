@@ -15,13 +15,15 @@ execute:
 
 Does Geography Determine Employment? States with more rural environments might experience higher poverty, as seen in the United States with areas like the "Rust Belt." On the other hand, maybe rural environments allow for small-scale farms that allow residents to provide themselves with work. More likely, farm conglomerates might hire them due to labor needs.
 
-In this paper, we are going to ask the question, "Is the median state unemployment rate different between rural areas and urban areas?" The unemployment rate will be defined for each state as (Unemployed Count) / (Employed Count + Unemployed Count). Looking at the rate prevents different-sized states from having an excessive influence over the results. We will do this though a hypothesis test for the difference between groups. This accounts for the imbalance between rural and urban populations within states, which was the main limitation brought up in the previous post (Part 1). Skewness resulting from large outliers in some states, such as Uttar Pradesh with an extraordinarily large rural environment sample, led to this paper analyzing the difference in medians rather than the difference in means.
+In this paper, we are going to ask the question, "Is the median state unemployment rate greater in urban areas than rural areas?" The unemployment rate will be defined for each state as (Unemployed Count) / (Employed Count + Unemployed Count). Looking at the rate prevents different-sized states from having an excessive influence over the results. We will do this through a hypothesis test for the difference between groups. This accounts for the imbalance between rural and urban populations within states, which was the main limitation brought up in the previous post (Part 1). Skewness resulting from outliers in states such as Uttar Pradesh, which consists of an extremely large rural environment workforce, led to this paper analyzing the difference in medians rather than the difference in means.
 
 India is historically underrepresented in research. Additionally, rural people are underrepresented, so distinguishing between who is rural and urban in relation to employment allows for us to understand their struggles better and work to fix them. It is also helpful in comparing whether more of those unemployed are in rural areas, and how unemployment rates differ by state.
 
 The data analyzed in this paper was collected by the Periodic Labour Force Survey (PLFS) from January to December 2025, published by the Ministry of Statistics and Programme Implementation of India (MoSPI). It is about employment status in India, the sectors and occupations that workers are in, the amount that they earn, the time they spend working each week, etc. They collect this data yearly to determine employment and cover rural areas, and also to address the informal sector. For this paper, we will examine employment status across all states in India, depicting the spread of those in rural or urban environments.
 
 The two files examined from this data were "cperv12025.csv," where each row represented an individual person surveyed, and "Indian_States_and_UTs_CodeName.xlsx," where each row represented a different state in India. These were the units of observation.
+
+The final congregated data frame, Env_Rates, has 71 total state-environment observations, with 35 under Rural and 36 under Urban, and five columns. This will be discussed further during the exploratory comparison.
 
 [This](https://microdata.gov.in/NADA/index.php/catalog/284/get-microdata) is the link to the data itself.
 
@@ -43,7 +45,7 @@ library(kableExtra)
 readr::read_csv("../Data/cperv12025.csv.zip") |> head(n=c(5,5)) |> kable() |> kable_styling(full_width = FALSE, position = "center") |> row_spec(0, bold = TRUE, color = "white", background = "#8fbbe0") |> row_spec(c(1:5), color = "#1e293b", background = "ivory")
 ```
 
-There are 36 rows in the states file, with each one representing one of the 36 state or union territories in India, and two variables, "State Code" and "State/UT Name." Below are the first five rows.
+There are 36 rows in the states file, with each one representing one of the 36 states or union territories in India, and two variables, "State Code" and "State/UT Name." Below are the first five rows.
 
 ```{r}
 read_excel("../Data/Indian_States_and_UTs_CodeName.xlsx") |> head(5) |> kable() |> kable_styling(full_width = FALSE, position = "center") |> row_spec(0, bold = TRUE, color = "white", background = "#8fbbe0") |> row_spec(c(1:5), color = "#1e293b", background = "ivory") 
@@ -53,7 +55,7 @@ This data covers all states and union territories in India, using information fr
 
 ## Exploratory Comparison
 
-We do the same data cleaning here as we did in Part 1, with one exception: the final data frame called *Data* is instead called *Env_Rates*, removing functions like pivot_longer and adding just one more row to *Unemployed_Employed* (the joint data of employed count and unemployed count per state environment), unemployment_rate. The first five rows are pictured below.
+We do the same data cleaning here as we did in Part 1, with one exception: the final data frame called *Data* is instead called *Env_Rates*, removing functions like pivot_longer and adding just one more column to *Unemployed_Employed* (the joint data of employed count and unemployed count per state environment), unemployment_rate. The first five rows are pictured below.
 
 ```{r}
 Individual_Data <- readr::read_csv("../Data/cperv12025.csv.zip") |> mutate(
@@ -87,8 +89,6 @@ Env_Rates |> head(n=c(5,5)) |> kable() |> kable_styling(full_width = FALSE, posi
 To begin the data analysis, we first need to examine the variables visually. Below is a table with the median unemployment shown per environment across all Indian States.
 
 ```{r}
-#| label: fig-box-plot
-#| fig-cap: "Unemployment Rate Compared between Rural and Urban Environments (2025)"
 
 medians <- Env_Rates |> group_by(Environment) |> summarize(
   n_states = n(),
@@ -106,6 +106,9 @@ I excluded Chandigarh for Rural, as there was no data. To reflect this, I added 
 A box plot comparing the distribution of unemployment rates across states in India, with one box for Rural and one for Urban, is pictured below.
 
 ```{r}
+#| label: fig-box-plot
+#| fig-cap: "Unemployment Rate Compared between Rural and Urban Environments (2025)"
+
 ggplot(Env_Rates, aes(x = Environment, y = unemployment_rate, fill = Environment)) +
   geom_boxplot(alpha = 0.7, outlier.color = "red", outlier.shape = 16) +
   scale_y_continuous(labels = scales::percent_format()) +
@@ -133,6 +136,8 @@ For this section, we construct 95% bootstrap confidence intervals for both envir
 ```{r}
 #| label: fig-bootstrap
 #| fig-cap: "Unemployment Rate by Environment Across States in India (2025)"
+
+set.seed(2025)
 
 boot_rural <- Env_Rates |> 
   filter(Environment == "Rural") |>
@@ -163,9 +168,9 @@ boot_plot
 boot_plot |> ggplot(aes(y=medianUnemploymentRate, x = Environment, fill = Environment, ymin = lower95, ymax = upper95)) +
   geom_col(show.legend = FALSE, alpha = 0.85) +
   geom_errorbar(width = 0.05) +
+  scale_y_continuous(labels = scales::percent_format(), limits = c(0,0.15)) +
   scale_fill_manual(
     values = c("Rural" = "#C77CFF", "Urban" = "#00BFC4")) +
-  ylim(0,0.15) +
   labs(
     title = "Unemployment Rate by Environment Across States in India (2025)",
     subtitle = "Error bars show 95% bootstrap confidence intervals",
@@ -184,13 +189,13 @@ boot_plot |> ggplot(aes(y=medianUnemploymentRate, x = Environment, fill = Enviro
 
 ```
 
-Again, urban environments appear to have higher unemployment rates. The 95% confidence intervals sit close to one another in Figure 2. Looking at the tibble, however, we can see that the lower 95% interval for Urban at 0.0641 and the upper 95% interval for Rural is at 0.0632, showing that they do not overlap. Still, these numbers are very close, with a gap of only 0.0009, or 0.09%.
+Again, urban environments appear to have higher unemployment rates. The 95% confidence intervals sit close to one another in Figure 2. Looking at the tibble, however, we can see that the lower 95% interval for Urban at 0.0641 (6.41%) and the upper 95% interval for Rural is at 0.0602 (6.02%), showing that they do not overlap. Still, these numbers are very close, with a gap of only 0.0039 (0.39%).
 
 ## Hypotheses
 
-Because the question for this paper is, "Is the median state unemployment rate different between rural areas and urban areas?", the null hypothesis is that the median state unemployment rate is equal between rural and urban areas.
+Because the question for this paper is, "Is the median state unemployment rate greater in urban areas than in rural areas?", the null hypothesis is that the median state unemployment rate is equal between rural and urban areas ($H_0$: $\eta_1 = \eta_2$). Additionally, because we're testing the difference between groups, it's important to define these groups; the median state urban unemployment rate will be group 1, and the median state rural unemployment rate will be group 2.
 
-The alternative hypothesis requires more consideration. As of now, rural unemployment has appeared to be significantly lower. In Part 1, the [unemployment figure](../post2/index.qmd#fig-employment) depicted both higher employment and unemployment counts for rural workforces; but this implied that these counts were influenced by higher rural workforces in general, as India is a majority-rural country. However, the past two plots have eliminated this limitation by comparing unemployment percentages per environment rather than pure counts. In both @fig-box-plot and @fig-bootstrap, rural unemployment has appeared to be significantly lower. Therefore, the alternative hypothesis will be that the median state urban unemployment rate is greater than the state rural unemployment rate.
+The alternative hypothesis requires more consideration. As of now, rural unemployment has appeared to be significantly lower. In Part 1, the [unemployment figure](../post2/index.qmd#fig-employment) depicted both higher employment and unemployment counts for rural workforces; but this implied that these counts were influenced by higher rural workforces in general, as India is a majority-rural country. However, the past two plots have eliminated this limitation by comparing unemployment percentages per environment rather than pure counts. In both @fig-box-plot and @fig-bootstrap, rural unemployment has appeared to be significantly lower. Therefore, the alternative hypothesis will be that the median state urban unemployment rate is greater than the state rural unemployment rate ($H_A$: $\eta_1 > \eta_2$).
 
 # Null Distribution
 
@@ -211,19 +216,23 @@ null_dist <- Env_Rates |>
 
 ```
 
+The two groups, Rural and Urban, are grouped by state. This means that rows from Group A and Group B are not strictly independent; they are paired with one another. This is a limitation, because rows could be more closely related to the rows that they are paired with than those that they are not paired with, due to factors like education levels, economic conditions, and others specific to each state (and not the environment itself). Therefore, while the permutation test treats observations across different states as exchangeable, this is not completely true. Still, this is never completely true when examining empirical data; neighboring states often share similar economic trends, for example. Furthermore, the unemployment rates within each group are from distinct states, so the groups themselves are not weighted towards a single state. Still, this limitation is important to consider.
+
 ## P-value
 
-Next, we calculate the p-value, which is the proportion of the differences in medians (permuted differences) equal to or greater than what is observed in the null distribution. Because the alternative hypothesis predicts that the median urban unemployment rate is greater than the median rural unemployment rate, we will calculate the difference in medians as Urban minus Rural (assigned to alt_hypothesis) and evaluate the right-tail (positive values) of the null distribution. We assess the right-tail because this is where results supporting this prediction would land.
+Next, we calculate the p-value, which is the proportion of the differences in medians (permuted differences) equal to or greater than what is observed in the null distribution. Because the alternative hypothesis predicts that the median urban unemployment rate is greater than the median rural unemployment rate, we will calculate the difference in medians as Urban minus Rural (assigned to obs_diff) and evaluate the right-tail (positive values) of the null distribution. We assess the right-tail because this is where results supporting this prediction would land.
 
 ```{r}
 
-alt_hypothesis <- median_rate_urban - median_rate_rural
+obs_diff <- Env_Rates |>
+  specify(response = unemployment_rate, explanatory = Environment) |> 
+  calculate(stat = "diff in medians", order = c("Urban", "Rural"))
 
-p_val <- get_p_value(null_dist, obs_stat = alt_hypothesis, direction = "greater")
+p_val <- get_p_value(null_dist, obs_stat = obs_diff, direction = "greater")
 p_val |> as.data.frame()
 ```
 
-The p value is 0.0002, signifying that the results are extremely unlikely to have been due to random chance. Because we did 5,000 permutations, this means that only one simulation produced a difference in mediansas large or larger than what was observed in the data.
+The p value is 0.0002, signifying that the results are extremely unlikely to have been due to random chance. Because we did 5,000 permutations, this means that only one simulation produced a difference in medians as large or larger than what was observed in the data.
 
 The null distribution and the shaded p-value region are pictured below.
 
@@ -232,7 +241,7 @@ The null distribution and the shaded p-value region are pictured below.
 #| fig-cap: "Null Distribution of Differences in Unemployment Rates by Environment Across States in India (2025)"
 
 p_vis <- visualize(null_dist,  alpha = 0.72) +
-  shade_p_value(obs_stat = alt_hypothesis, direction = "greater") +
+  shade_p_value(obs_stat = obs_diff, direction = "greater") +
   labs(
     title = "Null Distribution of Differences in Unemployment Rates (2025)",
     subtitle = "Shaded region = p-value (proportion of permutations as extreme as observed)",
@@ -256,15 +265,17 @@ The null distribution is centered at 0, showing under the null hypothesis that t
 
 # Decision
 
-The significance level chosen was α = 0.05, as this is standard for economics and labor market research. It is significant enough where it is very unlikely that the result is false. Additionally, if a stricter threshold was chosen, the result would have most likely remained the same due to the very small p-value. We reject H0, as the p-value of 0.0002 \< 0.05 (α). This means that we are rejecting that the results are not statistically significant, and are approving the idea that the differences in medians between rural and urban unemployment rates differ for a reason across states in India.
+The significance level chosen was α = 0.05, as this is standard for economics and labor market research due to the unlikelihood of this level providing a false result. Additionally, if a stricter threshold was chosen, the result would still have likely remained the same due to the very small p-value. This means that we reject $H_0$ (p = 0.0002 \< α = 0.05), providing strong statistical evidence that the median state unemployment rate is higher in urban areas than in rural areas across states in India.
 
 ## Practical Significance
 
-The observed difference in median unemployment rates between these two environments is around 0.024 (2.4%), meaning that this difference is highly unlikely to be due to random chance, especially in practice. Even 0.5 to 1% gaps in unemployment are significantly different. 2.4% in a context where the max number in India would likely be around 10% is very practically significant. Other factors that could be at play include underemployment, as rural individuals need to sustain themselves in some way and often go back to low-paying agricultural work or family farms, as explained in Part 1.
+The observed difference in median unemployment rates between these two environments is around 0.024 (2.4%), meaning that this difference is highly unlikely to be due to random chance. This is especially true when analyzing empirical data, where even 1 percent gaps in unemployment are highly different. When the maximum number in India would likely be around 10%, 2.4% is a very high proportion. Other factors that could be at play include underemployment, as rural individuals need to sustain themselves in some way and often go back to low-paying agricultural work or family farms (as explained in Part 1).
 
 # Conclusion
 
-The bootstrap confidence intervals agreed with my hypothesis test decision, and the latter clarified that the result was not from standard error. In the context of my research question, this means that state rural unemployment rates are lower than state urban unemployment rates for a reason. In the future, I want to examine what that reason may be.
+While it appeared that urban unemployment was greater in India, there are several limitations. These limitations were mentioned in Part 1. They included source bias (the government collected the data, where lower unemployment numbers benefit them), underemployment in rural areas, the flawed methodology of household sample surveys, and social desirability bias. Additionally, the two groups, Urban and Rural, were not completely independent because the rows in each group were paired with a row in the other group. However, comparing rows across groups where some are similar and some are different would only widen the null distribution, making it harder to establish significance. Because significance was established, and the p-value was extraordinarily small, it is unlikely that this limitation substantially affected the results.
+
+The bootstrap confidence intervals agreed with my hypothesis test decision, and the latter clarified that the result was not from random chance. In the context of my research question, this means that state rural unemployment rates are lower than state urban unemployment rates. In the future, I want to examine what the reason may be.
 
 --
 

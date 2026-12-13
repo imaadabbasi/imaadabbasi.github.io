@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/post1/index.html</loc>
-    <lastmod>2026-12-07T02:38:27.544Z</lastmod>
+    <lastmod>2026-12-13T22:06:01.119Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/about.html</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/post2/index.html</loc>
-    <lastmod>2026-12-11T02:51:11.864Z</lastmod>
+    <lastmod>2026-12-13T22:06:50.609Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/post2/oldindex.html</loc>
@@ -22,6 +22,6 @@
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/post3/index.html</loc>
-    <lastmod>2026-12-11T02:49:49.303Z</lastmod>
+    <lastmod>2026-12-13T10:42:09.330Z</lastmod>
   </url>
 </urlset>
